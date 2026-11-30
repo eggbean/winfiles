@@ -49,6 +49,7 @@ if ($env:USERNAME -eq "jason" -or $env:USERNAME -eq "vagrant") {
     winget install --source winget -e --id CPUID.CPU-Z
     winget install --source winget -e --id CrystalDewWorld.CrystalDiskInfo
     winget install --source winget -e --id CrystalDewWorld.CrystalDiskMark
+    winget install --source winget -e --id Dashlane.CLI --skip-dependencies
     winget install --source winget -e --id Discord.Discord --no-upgrade
     winget install --source winget -e --id GnuPG.Gpg4win
     winget install --source winget -e --id GoLang.Go

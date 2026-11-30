@@ -47,13 +47,12 @@ try {
 catch {
     $sshKeyPath = Join-Path -Path $env:USERPROFILE -ChildPath ".ssh\id_ed25519"
 
-    $dcliPath = Join-Path -Path $env:USERPROFILE -ChildPath "winfiles\bin\dcli.exe"
     Write-Host 'Enter credentials for Dashlane:'
-    & $dcliPath sync
-    & $dcliPath note id_ed25519 | Set-Content -Path $sshKeyPath
-    # echo y | & $dcliPath logout
-    # ^ commenting this out so there isn't any need to login
-    #   again when the next script is run to retrieve the GPG key
+    & dcli sync
+    & dcli note id_ed25519 | Set-Content -Path $sshKeyPath
+    # echo y | & dcli logout
+    # ^ commenting this out so there isn't any need to login again when the
+    #   next script is run to retrieve the GPG key in the bootstrap script
 
     ssh-add $sshKeyPath
     Remove-Item $sshKeyPath

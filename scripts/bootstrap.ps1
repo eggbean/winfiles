@@ -170,7 +170,7 @@ Set-Symlink $sshDir $sshRepoDir
 
 # Retrieve GPG private key from Dashlane if not present in GPG keyring
 & "$PSScriptRoot\get_gpg_key.ps1"
-Write-Output y | & "$env:USERPROFILE\winfiles\bin\dcli" logout | Out-Null
+Write-Output y | & dcli logout | Out-Null
 
 # Decrypt repositories if locked
 if ($env:bootstrapped) {
