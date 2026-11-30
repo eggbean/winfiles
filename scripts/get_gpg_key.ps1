@@ -8,7 +8,7 @@ try {
 }
 catch {
     $gpgKeyPath = Join-Path -Path $env:TEMP -ChildPath "temp_gpg_key.asc"
-    $gpgPath = Join-Path -Path ${env:ProgramFiles(x86)} -ChildPath "GnuPG\bin\gpg.exe"
+    $gpgPath = Join-Path -Path ${env:ProgramFiles} -ChildPath "GnuPG\bin\gpg.exe"
 
     Write-Host 'Enter credentials for Dashlane:'
     & dcli sync
