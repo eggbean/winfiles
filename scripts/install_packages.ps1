@@ -10,7 +10,9 @@ if (-Not $isAdmin) {
 }
 
 # Install essential packages
+winget install --source winget -e --id Dashlane.CLI --skip-dependencies
 winget install --source winget -e --id Git.Git --override "/VERYSILENT /NORESTART /NOCANCEL /SP- /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS /LOADINF=git_options.ini"
+winget install --source winget -e --id GnuPG.Gpg4win
 winget install --source winget -e --id Google.Chrome
 winget install --source winget -e --id Microsoft.PowerShell
 winget install --source winget -e --id Microsoft.VCRedist.2015+.x64
@@ -23,6 +25,7 @@ winget install --source winget -e --id Python.Python.3.13
 winget install --source winget -e --id SomePythonThings.WingetUIStore --override "/SP /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /NoAutoStart /ALLUSERS /LANG=english"
 winget install --source winget -e --id WinDirStat.WinDirStat
 winget install --source winget -e --id chrisant996.Clink
+winget install --source winget -e --id flyingpie.windows-terminal-quake   # actually for wezterm
 winget install --source winget -e --id gerardog.gsudo
 winget install --source winget -e --id hluk.CopyQ
 winget install --source winget -e --id qutebrowser.qutebrowser -l "C:\Program Files\qutebrowser"
@@ -49,9 +52,7 @@ if ($env:USERNAME -eq "jason" -or $env:USERNAME -eq "vagrant") {
     winget install --source winget -e --id CPUID.CPU-Z
     winget install --source winget -e --id CrystalDewWorld.CrystalDiskInfo
     winget install --source winget -e --id CrystalDewWorld.CrystalDiskMark
-    winget install --source winget -e --id Dashlane.CLI --skip-dependencies
     winget install --source winget -e --id Discord.Discord --no-upgrade
-    winget install --source winget -e --id GnuPG.Gpg4win
     winget install --source winget -e --id GoLang.Go
     winget install --source winget -e --id Google.CloudSDK
     winget install --source winget -e --id Google.GoogleDrive
@@ -78,6 +79,5 @@ if ($env:USERNAME -eq "jason" -or $env:USERNAME -eq "vagrant") {
     winget install --source winget -e --id Xanashi.Icaros
     winget install --source winget -e --id XnSoft.XnViewMP
     winget install --source winget -e --id ente-io.auth-desktop --skip-dependencies
-    winget install --source winget -e --id flyingpie.windows-terminal-quake   # actually for wezterm
     winget install --source winget -e --id qBittorrent.qBittorrent
 }
